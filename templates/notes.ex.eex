@@ -1,0 +1,17 @@
+defmodule <%= @app_module %>.Notes do
+  @moduledoc """
+  An example domain: notes. The web layer calls the functions defined here,
+  each with the actor, and never `Ash` or the repo directly.
+  """
+  use Ash.Domain
+
+  resources do
+    resource <%= @app_module %>.Notes.Note do
+      define :list_notes, action: :read
+      define :get_note, action: :read, get_by: [:id]
+      define :create_note, action: :create, args: [:body]
+      define :update_note, action: :update
+      define :destroy_note, action: :destroy
+    end
+  end
+end

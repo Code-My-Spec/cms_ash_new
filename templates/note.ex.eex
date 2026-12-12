@@ -1,0 +1,45 @@
+defmodule <%= @app_module %>.Notes.Note do
+  @moduledoc """
+  An example resource: a note anyone may read and only someone signed in
+  (an actor) may write. Change it or replace it; after changing its
+  attributes run `mix ash.codegen <name>` for the migration.
+  """
+  use Ash.Resource,
+    otp_app: :<%= @app_name %>,
+    domain: <%= @app_module %>.Notes,
+    data_layer: AshPostgres.DataLayer,
+    authorizers: [Ash.Policy.Authorizer]
+
+  postgres do
+    table "notes"
+    repo <%= @app_module %>.Repo
+  end
+
+  actions do
+    defaults [:read, :destroy]
+
+    create :create do
+      accept [:body]
+    end
+
+    update :update do
+      accept [:body]
+    end
+  end
+
+  policies do
+    policy action_type(:read) do
+      authorize_if always()
+    end
+
+    policy action_type([:create, :update, :destroy]) do
+      authorize_if actor_present()
+    end
+  end
+
+  attributes do
+    uuid_primary_key :id
+    attribute :body, :string, allow_nil?: false, public?: true
+    timestamps()
+  end
+end

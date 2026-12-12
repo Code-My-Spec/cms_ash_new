@@ -1,0 +1,3 @@
+%{
+  "cms_new": {:git, "https://github.com/Code-My-Spec/cms_new.git", "4e29b3946691f5295f78608d092c14f5b2ebbdf6", [ref: "4e29b3946691f5295f78608d092c14f5b2ebbdf6"]},
+}
