@@ -9,7 +9,11 @@ defmodule CmsAshNew.MixProject do
       version: @version,
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      deps: deps(),
+      package: [
+        licenses: ["MIT"],
+        links: %{"GitHub" => "https://github.com/Code-My-Spec/cms_ash_new"}
+      ]
     ]
   end
 
