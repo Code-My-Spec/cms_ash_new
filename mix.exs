@@ -30,7 +30,7 @@ defmodule CmsAshNew.MixProject do
     [
       {:cms_new,
        github: "Code-My-Spec/cms_new",
-       ref: "4e29b3946691f5295f78608d092c14f5b2ebbdf6",
+       ref: "c63aeea47897017ef9cfacf68da51bef4c503156",
        only: :test}
     ]
   end
